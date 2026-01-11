@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>👶 Bebek Geliyo 👶</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #0b1d3a;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      color: #333;
+    }
+    .card {
+      background: linear-gradient(180deg, #ffffff 0%, #f7fbff 100%);
+      padding: 60px 50px 55px;
+      border-radius: 24px;
+      text-align: center;
+      box-shadow:
+        0 10px 30px rgba(0,0,0,0.12),
+        inset 0 1px 0 rgba(255,255,255,0.8);
+      max-width: 420px;
+      width: 100%;
+      position: relative;
+      z-index: 2;
+      overflow: hidden;
+    }
+    h1 { margin-bottom: 10px; font-size: 28px; }
+    p { margin-top: 0; color: #666; }
+
+    /* 🎉 Konfeti */
+    .confetti {
+      position: fixed;
+      top: -10px;
+      width: 10px;
+      height: 10px;
+      background-color: red;
+      animation: confettiFall linear infinite;
+      z-index: 10;
+    }
+    @keyframes confettiFall {
+      to { transform: translateY(110vh) rotate(360deg); }
+    }
+
+    .timer {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 25px;
+    }
+    .time-box {
+      background: #f5f5f5;
+      border-radius: 12px;
+      padding: 15px 10px;
+      width: 22%;
+    }
+    .number { font-size: 26px; font-weight: bold; }
+    .label { font-size: 12px; color: #777; }
+    .footer { margin-top: 20px; font-size: 12px; color: #999; }
+
+    /* Balonlar */
+    @keyframes floatUp {
+      0% { transform: translateY(100vh); opacity: 0; }
+      10% { opacity: 1; }
+      100% { transform: translateY(-120vh); opacity: 0; }
+    }
+    .balloon {
+      position: absolute;
+      bottom: -150px;
+      width: 60px;
+      height: 80px;
+      background: radial-gradient(circle at 30% 30%, #fffde7, #ffeb3b, #f5c400);
+      border-radius: 50%;
+      animation: floatUp linear infinite;
+      z-index: 5;
+      box-shadow: 0 0 30px rgba(255, 235, 59, 1), 0 0 60px rgba(255, 193, 7, 0.9);
+    }
+    .balloon::after {
+      content: "";
+      position: absolute;
+      bottom: -25px;
+      left: 50%;
+      width: 2px;
+      height: 25px;
+      background: #555;
+    }
+
+    /* Leylek sahnesi */
+    .stork-container {
+      position: fixed;
+      top: 40px;
+      left: 0;
+      right: 0;
+      height: 200px;
+      pointer-events: none;
+      z-index: 4;
+    }
+    .stork {
+      position: absolute;
+      left: -160px;
+      top: 20px;
+      width: 140px;
+      height: 80px;
+      animation: flyIn 4s ease-out forwards;
+    }
+    .stork svg { width: 100%; height: 100%; }
+    .wing { transform-origin: top center; animation: flap 0.8s ease-in-out infinite; }
+    @keyframes flap {
+      0% { transform: rotate(0deg); }
+      50% { transform: rotate(12deg); }
+      100% { transform: rotate(0deg); }
+    }
+    .baby {
+      position: absolute;
+      top: 170px;
+      left: 50%;
+      transform: translateX(-50%);
+      opacity: 0;
+      animation: dropBaby 2.5s ease-out forwards;
+      animation-delay: 3.5s;
+      z-index: 6;
+    }
+    @keyframes flyIn { to { left: 50%; transform: translateX(-50%); } }
+    @keyframes dropBaby {
+      0% { opacity: 0; transform: translateY(0) scale(0.85); }
+      20% { opacity: 1; }
+      100% { opacity: 1; transform: translateY(90px) scale(1); }
+    }
+    @keyframes storkExit {
+      to { opacity: 0; transform: translateX(120vw) translateY(-120px); }
+    }
+  
+    
+
+    
+  </style>
+</head>
+<body>
+
+  <!-- Leylek (hemen görünen sahne) -->
+  <div class="stork-container" style="position:fixed;top:80px;left:0;right:0;z-index:4;pointer-events:none;">
+    <div class="stork" id="stork">
+      <!-- Basit SVG leylek modeli -->
+      <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="90" cy="70" rx="55" ry="30" fill="#ffffff" />
+        <circle cx="140" cy="55" r="12" fill="#ffffff" />
+        <polygon points="152,55 190,60 152,65" fill="#ff9800" />
+        <line x1="70" y1="90" x2="60" y2="115" stroke="#ff9800" stroke-width="4" />
+        <line x1="90" y1="90" x2="80" y2="115" stroke="#ff9800" stroke-width="4" />
+        <path class="wing" d="M40 70 Q10 50 20 30" stroke="#ffffff" stroke-width="10" fill="none" />
+      </svg>
+    </div>
+    <div class="baby">
+      <!-- KULLANICININ GÖNDERDİĞİ GERÇEK BEBEK GÖRSELİ -->
+      <img src="https://st5.depositphotos.com/28752036/82562/v/450/depositphotos_825621906-stock-illustration-cute-baby-sleeping-cloud-isolated.jpg"
+           alt="Kundakta Yatan Bebek"
+           style="width:120px; height:auto; border-radius:16px; box-shadow:0 10px 25px rgba(0,0,0,0.25);" />
+    </div>
+  </div>
+
+  <!-- Balonlar -->
+  <div class="balloon" style="left:10%; animation-duration:18s;"></div>
+  <div class="balloon" style="left:30%; animation-duration:22s; width:50px; height:70px;"></div>
+  <div class="balloon" style="left:55%; animation-duration:20s;"></div>
+  <div class="balloon" style="left:75%; animation-duration:25s; width:65px; height:85px;"></div>
+  <div class="balloon" style="left:90%; animation-duration:19s; width:45px; height:65px;"></div>
+
+  <!-- Kart -->
+  <div class="card">
+    <h1>👶 Lukas Arno Geliyor!</h1>
+    <p>Lukas Arno’ya kavuşmamıza</p>
+
+    <div class="timer">
+      <div class="time-box"><div class="number" id="days">0</div><div class="label">Gün</div></div>
+      <div class="time-box"><div class="number" id="hours">0</div><div class="label">Saat</div></div>
+      <div class="time-box"><div class="number" id="minutes">0</div><div class="label">Dakika</div></div>
+      <div class="time-box"><div class="number" id="seconds">0</div><div class="label">Saniye</div></div>
+    </div>
+
+    
+  </div>
+
+  <script>
+    const stork = document.getElementById("stork");
+
+    // Bebek kartın üstünde kalsın, sonra leylek uçup gitsin
+    setTimeout(() => {
+      stork.style.animation = "storkExit 2s ease-in forwards";
+    }, 5200);
+
+    // Doğum tarihi: 12 Ocak 11:30
+    const birthDate = new Date(
+      new Date().getFullYear(), // yıl (bu yıl)
+      0, // Ocak = 0
+      12,
+      11,
+      30,
+      0
+    ).getTime();
+
+    const daysEl = document.getElementById("days");
+    const hoursEl = document.getElementById("hours");
+    const minutesEl = document.getElementById("minutes");
+    const secondsEl = document.getElementById("seconds");
+
+    function updateCountdown() {
+      const distance = birthDate - Date.now();
+
+      if (distance <= 0) {
+        document.querySelector(".card").innerHTML = `
+          <h1>🎉 Lukas Arno Geldi! 🎉</h1>
+          <p>Hoş geldin küçük mucize 💙</p>`;
+        return;
+      }
+
+      daysEl.textContent = Math.floor(distance / 86400000);
+      hoursEl.textContent = Math.floor((distance % 86400000) / 3600000);
+      minutesEl.textContent = Math.floor((distance % 3600000) / 60000);
+      secondsEl.textContent = Math.floor((distance % 60000) / 1000);
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // 🎉 Konfeti oluştur
+    function createConfetti() {
+      const confetti = document.createElement("div");
+      confetti.className = "confetti";
+      confetti.style.left = Math.random() * 100 + "vw";
+      confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 50%)`;
+      confetti.style.animationDuration = 3 + Math.random() * 3 + "s";
+      document.body.appendChild(confetti);
+      setTimeout(() => confetti.remove(), 6000);
+    }
+
+    // Doğumda konfeti yağsın
+    setInterval(() => {
+      if (birthDate - Date.now() <= 0) {
+        for (let i = 0; i < 20; i++) createConfetti();
+      }
+    }, 1000);
+  </script>
+</body>
+</html>
